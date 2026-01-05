@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon's Java Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="view-map" class="view">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="avatar-circle">🔔</div>
+                <div>
+                    <h1>Doraemon's Java Adventure</h1>
+                    <p>60 Days to Crack the Interview!</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="stat-pill fire">
+                    🔥 <span id="streak-count">0</span> Day Streak
+                </div>
+                <div class="stat-pill star">
+                    ⭐ <span id="total-stars">0</span>/60
+                </div>
+                <button onclick="resetProgress()" class="btn-reset-small">Reset</button>
+            </div>
+        </header>
+
+        <div class="roadmap-container">
+            <div class="phase-section">
+                <div class="phase-label">Phase 1: Arrays & Hashing</div>
+                <div class="grid-days" id="phase-1-grid"></div>
+            </div>
+            <div class="phase-section">
+                <div class="phase-label">Phase 2: Pointers & Sliding Window</div>
+                <div class="grid-days" id="phase-2-grid"></div>
+            </div>
+            <div class="phase-section">
+                <div class="phase-label">Phase 3: Stack & Binary Search</div>
+                <div class="grid-days" id="phase-3-grid"></div>
+            </div>
+            <div class="phase-section">
+                <div class="phase-label">Phase 4: Linked Lists</div>
+                <div class="grid-days" id="phase-4-grid"></div>
+            </div>
+            <div class="phase-section">
+                <div class="phase-label">Phase 5: Trees & Graphs</div>
+                <div class="grid-days" id="phase-5-grid"></div>
+            </div>
+            <div class="phase-section">
+                <div class="phase-label">Phase 6: DP & Advanced</div>
+                <div class="grid-days" id="phase-6-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-lab" class="view hidden">
+        <nav class="lab-nav">
+            <button onclick="goHome()" class="btn-back">⬅ Back to Map</button>
+            <h2 id="level-title">Day 1: Two Sum</h2>
+            <div class="nav-right">
+                <span class="badge" id="badge-difficulty">Easy</span>
+                <a id="lc-link" href="#" target="_blank" class="btn-lc">Open LeetCode ↗</a>
+            </div>
+        </nav>
+
+        <div class="workspace">
+            <div class="panel story-panel">
+                <div class="panel-head">📖 Comic Mode</div>
+                <div id="story-container" class="story-content"></div>
+                
+                <div class="project-box">
+                    <h4>🚀 Real-World Micro-App</h4>
+                    <p id="real-world-text">Loading...</p>
+                </div>
+
+                <div class="notes-area">
+                    <h4>💡 Gadget Tip:</h4>
+                    <p id="gadget-tip">...</p>
+                </div>
+            </div>
+
+            <div class="panel stage-panel">
+                <div class="panel-head">📺 Visual Simulation</div>
+                <div class="stage-center">
+                    <div id="food-belt" class="belt"></div>
+                    <div id="feedback-bubble" class="bubble hidden"></div>
+                </div>
+                <div class="console">
+                    <div class="console-head">Terminal Output</div>
+                    <div id="console-logs"></div>
+                </div>
+            </div>
+
+            <div class="panel editor-panel">
+                <div class="panel-head">
+                    <span>☕ Solution.java</span>
+                    <span id="save-status">Auto-Saved</span>
+                </div>
+                <textarea id="code-editor" spellcheck="false" placeholder="// Write your Java code here..."></textarea>
+                <div class="editor-footer">
+                    <button onclick="runCode()" class="btn-run">▶ COMPILE & RUN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="hidden">
+        <div class="modal">
+            <div class="confetti">🎉</div>
+            <h1>LEVEL CLEARED!</h1>
+            <p id="win-msg">Nobita understood the logic!</p>
+            <div class="xp-gain">+100 XP</div>
+            <div class="action-row">
+                <button onclick="goHome()" class="btn-secondary">Map</button>
+                <button onclick="nextDay()" class="btn-primary">Next Day ➡</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
